@@ -11,6 +11,8 @@ def calculate_wpm(timestamps, now, window_seconds):
         return 0.0
 
     duration = now - min(recent)
+    if duration == 0:
+        return 0.0 
     minutes = duration / 60
     words = count / 5
     wpm = words / minutes
@@ -18,4 +20,5 @@ def calculate_wpm(timestamps, now, window_seconds):
 
 assert calculate_wpm([85, 91, 95, 99], 100, 10) == 4
 assert calculate_wpm([], 100, 10) == 0.0
+assert calculate_wpm([100], 100, 10) == 0.0 
 print("Alle Tests ok")
