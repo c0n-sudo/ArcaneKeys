@@ -4,6 +4,7 @@ from wpm import calculate_wpm
 
 STOP_HOTKEY = "<ctrl>+<alt>+q"
 
+
 timestamps = []
 
 def on_press(key):
