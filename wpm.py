@@ -8,7 +8,8 @@ def calculate_wpm(timestamps, now, window_seconds):
     words = count / 5
     minutes = window_seconds / 60
     wpm = words / minutes
-    return wpm 
+    return wpm
 
-print(calculate_wpm([85, 91, 95, 99], 100, 10))
-print(calculate_wpm([95], 100, 0))
+assert calculate_wpm([85, 91, 95, 99], 100, 10) == 3.6
+assert calculate_wpm([], 100, 10) == 0.0
+print("Alle Tests ok")
