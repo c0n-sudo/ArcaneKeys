@@ -1,14 +1,17 @@
 def calculate_wpm(timestamps, now, window_seconds):
     if window_seconds <= 0:
         raise ValueError("Window-Seconds must be greater than 0")
-    count = 0
+    
+    recent = []
     for timestamp in timestamps:
         if timestamp > now - window_seconds:
-            count += 1
+            recent.append(timestamp)
+    count = len(recent)
+
     words = count / 5
-    minutes = window_seconds / 60
+    minutes = window_seconds / 60 
     wpm = words / minutes
-    return wpm
+    return wpm 
 
 assert calculate_wpm([85, 91, 95, 99], 100, 10) == 3.6
 assert calculate_wpm([], 100, 10) == 0.0

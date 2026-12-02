@@ -1,10 +1,14 @@
 import time
 from pynput import keyboard
+from wpm import calculate_wpm
 
 STOP_HOTKEY = "<ctrl>+<alt>+q"
 
+timestamps = []
+
 def on_press(key):
-    print(time.time())
+    timestamps.append(time.time())
+    print(calculate_wpm(timestamps, time.time(), 10))
 
 def stop_daemon():
     listener.stop()
