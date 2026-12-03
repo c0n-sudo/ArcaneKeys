@@ -19,6 +19,12 @@ def calculate_wpm(timestamps, now, window_seconds):
     wpm = words / minutes
     return wpm
 
+try:
+    calculate_wpm([100], 100, 0)
+    print("ERROR: no ValueError appeared")
+except ValueError:
+    print("Test ok")
+
 assert calculate_wpm([85, 91, 95, 99], 100, 10) == 4
 assert calculate_wpm([], 100, 10) == 0.0
 assert calculate_wpm([100], 100, 10) == 6 
