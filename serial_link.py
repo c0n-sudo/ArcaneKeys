@@ -1,4 +1,12 @@
 from protocol import build_wpm_message
+import serial
+
+
+PORT = "COM3"
+SERIAL_SPEED = 115200
+
+def open_connection():
+    return serial.Serial(PORT, SERIAL_SPEED)
 
 class FakeConnection:
     def __init__(self):
